@@ -3,7 +3,7 @@ import socket
 # Server acts as the attacker
 with socket.socket() as soc:
     # Listen on all network interfaces and wait for connection
-    soc.bind(("0.0.0.0", 1234))
+    soc.bind(("0.0.0.0", 5000))
     soc.listen()
     print("Waiting for a connection...")
     client, address = soc.accept()
