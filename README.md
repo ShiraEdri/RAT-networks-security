@@ -66,3 +66,8 @@ This repository contains a Python-based Remote Access Trojan (RAT) that allows r
 ## Disclaimer
 > **Warning:** This project is intended for educational and ethical research purposes only. Unauthorized use, deployment, or modification of this software to gain unauthorized access to systems is illegal. The author assumes no liability for misuse or damage caused by this code.
 
+## Contributors
+
+- Shira Weiss Edri
+- Sahar Cohen
+- Gal Elisha
